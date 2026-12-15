@@ -11,7 +11,7 @@
 [![MCP](https://img.shields.io/badge/MCP-ready-1f1d18?style=for-the-badge&logo=anthropic&logoColor=e8c547)](#works-with-your-agent)
 [![License](https://img.shields.io/badge/license-MIT-e8c547?style=for-the-badge&labelColor=1f1d18)](LICENSE)
 
-[Install](#installation) · [Usage](#usage) · [Modules](#modules) · [Agent](#works-with-your-agent) · [Limitations](#limitations) · [Power cuts](docs/power-loss.md)
+[Setup guide](docs/setup.md) · [Install](#installation) · [Usage](#usage) · [Modules](#modules) · [Agent](#works-with-your-agent) · [Limitations](#limitations) · [Power cuts](docs/power-loss.md)
 
 </div>
 
@@ -51,13 +51,16 @@ You manage it remotely, from the CLI or from Claude, while you are somewhere els
 
 ## Installation
 
-**First do the one-time [Cloudflare setup](docs/cloudflare.md).** It takes about five minutes, and you
-never touch Cloudflare again when you add apps.
+**New to this? Follow the [setup guide](docs/setup.md).** It goes from a blank laptop to a working,
+locked-down box, step by step.
+
+For the commands alone: first do the one-time [Cloudflare setup](docs/cloudflare.md). It takes about
+five minutes, and you never touch Cloudflare again when you add apps.
 
 You need Ubuntu 22.04/24.04 or Debian (Pop!_OS works) and a domain on Cloudflare.
 
 ```bash
-git clone https://github.com/<you>/pop-in && cd pop-in
+git clone https://github.com/JohanSanSebastian/lemonpepper.git pop-in && cd pop-in
 sudo mkdir -p /etc/pop-in
 sudo cp pop-in.conf.example /etc/pop-in/pop-in.conf
 sudo nano /etc/pop-in/pop-in.conf      # DOMAIN + CF_TUNNEL_TOKEN
@@ -176,12 +179,15 @@ with `module_install` and `module_remove`.
 ## Contributing
 
 Issues and pull requests are welcome. The easiest way in is a new module: copy
-[`modules/_template`](modules/_template/module.sh) and open a PR.
+[`modules/_template`](modules/_template/module.sh) and open a PR. [CONTRIBUTING.md](CONTRIBUTING.md)
+covers testing and commit style, and [CHANGELOG.md](CHANGELOG.md) lists what changed. Report security
+issues privately, as [SECURITY.md](SECURITY.md) describes.
 
 ## Help
 
-Start with `sudo pop-in doctor`, then [After a power cut](docs/power-loss.md) and
-[Cloudflare setup](docs/cloudflare.md). For a bug or a question the docs don't answer, open an issue.
+Start with `sudo pop-in doctor`, then the [setup guide](docs/setup.md), [After a power cut](docs/power-loss.md)
+and [Cloudflare setup](docs/cloudflare.md). For a bug or a question the docs don't answer,
+[open an issue](https://github.com/JohanSanSebastian/lemonpepper/issues).
 
 ## License
 

@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+# Real configs hold secrets; only the .example is tracked.
+pop-in.conf
