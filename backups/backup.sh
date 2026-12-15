@@ -27,9 +27,7 @@ chmod -R go-rwx "$work"   # env files hold secrets
 
 # A running Minecraft server keeps chunks in memory; flush them so the
 # backup holds a consistent world, and pause saving while tar reads it.
-mc_running=""
 if docker ps -q --filter name=^pop-in-minecraft$ 2>/dev/null | grep -q .; then
-  mc_running=1
   docker exec pop-in-minecraft rcon-cli save-off >/dev/null 2>&1 || true
   docker exec pop-in-minecraft rcon-cli save-all flush >/dev/null 2>&1 || true
   sleep 5

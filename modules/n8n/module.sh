@@ -6,6 +6,7 @@
 # Data (workflows, credentials, SQLite DB) lives in the app's storage dir,
 # so nightly backups include it. The encryption key is generated once and
 # reused on every re-install — losing it makes saved credentials unreadable.
+# shellcheck disable=SC2034  # read by `pop-in list` via grep
 MODULE_DESC="n8n workflow automation"
 
 module_install() {

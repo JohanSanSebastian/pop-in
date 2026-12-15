@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Module: homepage — dashboard at homepage.$DOMAIN (https://gethomepage.dev)
 # Every app pop-in knows about is added as a tile by `pop-in sync`.
+# shellcheck disable=SC2034  # read by `pop-in list` via grep
 MODULE_DESC="Dashboard with a tile for every app"
 
 module_install() {

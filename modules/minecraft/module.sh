@@ -13,6 +13,7 @@
 # (backup.sh flushes the world to disk first).
 # Settings (all optional) in pop-in.conf: MC_TYPE MC_VERSION MC_MEMORY
 # MC_ONLINE_MODE MC_MOTD MC_MAX_PLAYERS MC_PORT PLAYIT_SECRET_KEY
+# shellcheck disable=SC2034  # read by `pop-in list` via grep
 MODULE_DESC="Minecraft server (Paper), optional playit.gg tunnel"
 
 MC_CONTAINER=pop-in-minecraft

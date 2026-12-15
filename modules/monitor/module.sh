@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Module: monitor — live CPU / RAM / disk / per-container usage at monitor.$DOMAIN
 # Uses Glances in web mode. Swap in your own page by changing the image.
+# shellcheck disable=SC2034  # read by `pop-in list` via grep
 MODULE_DESC="Live resource usage (Glances)"
 
 module_install() {

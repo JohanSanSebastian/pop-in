@@ -9,6 +9,7 @@
 #   $DOMAIN, $DEFAULT_MEMORY_LIMIT, log/ok/warn/die
 #
 # Anything under storage_dir is included in nightly backups automatically.
+# shellcheck disable=SC2034  # read by `pop-in list` via grep
 MODULE_DESC="One-line description shown in \`pop-in list\`"
 
 module_install() {
