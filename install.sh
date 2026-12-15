@@ -46,6 +46,11 @@ fi
 dokku domains:set-global "$DOMAIN" >/dev/null
 ok "global domain: $DOMAIN"
 # The tunnel terminates TLS at Cloudflare, so Dokku only serves plain HTTP on :80.
+# Loopback only: cloudflared connects locally, and the LAN must not bypass Cloudflare Access.
+dokku nginx:set --global bind-address-ipv4 127.0.0.1 >/dev/null
+dokku nginx:set --global bind-address-ipv6 ::1 >/dev/null
+dokku proxy:build-config --all >/dev/null 2>&1 || true
+ok "nginx listens on loopback only"
 
 log "4/7 Cloudflare Tunnel"
 bash "$POPIN_ROOT/tunnel/setup.sh"

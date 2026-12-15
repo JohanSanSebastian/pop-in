@@ -37,7 +37,7 @@ module_install() {
   log "starting Minecraft (${MC_TYPE:-PAPER} ${MC_VERSION:-LATEST}, ${mem} RAM)"
   docker run -d --name "$MC_CONTAINER" \
     --restart unless-stopped \
-    -p "$port:25565" \
+    -p "${PLAYIT_SECRET_KEY:+127.0.0.1:}$port:25565" \
     -v "$dir:/data" \
     -e EULA=TRUE \
     -e TYPE="${MC_TYPE:-PAPER}" \

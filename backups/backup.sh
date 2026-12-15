@@ -8,6 +8,7 @@ set -euo pipefail
 source "${POPIN_ROOT:-/opt/pop-in}/lib/common.sh"
 require_root
 load_config
+umask 077   # archive holds secrets; don't leave it readable before the chmod below
 
 stamp="$(date +%Y%m%d-%H%M%S)"
 work="$(mktemp -d)"

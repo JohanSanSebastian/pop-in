@@ -12,7 +12,7 @@ CF_TUNNEL_TOKEN=""
 DOKKU_TAG=""
 
 # Modules installed by `install.sh` (space-separated, from modules/)
-MODULES="homepage monitor"   # also available: n8n minecraft
+MODULES="homepage"   # also available: monitor (put it behind Cloudflare Access first) n8n minecraft
 
 # Default memory cap for every app pop-in deploys (Docker units: 256m, 1g ...)
 DEFAULT_MEMORY_LIMIT="512m"

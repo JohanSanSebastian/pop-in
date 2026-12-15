@@ -29,7 +29,8 @@ EOF
 
 load_module() {
   local m="$1" f="$POPIN_ROOT/modules/$1/module.sh"
-  [[ "$m" != _* && -f "$f" ]] || die "no module '$m' (see: pop-in list)"
+  valid_name "$m"
+  [[ -f "$f" ]] || die "no module '$m' (see: pop-in list)"
   # shellcheck source=/dev/null
   source "$f"
 }
@@ -69,6 +70,11 @@ cmd_remove() {
 cmd_run() {
   require_root; load_config
   local app="${1:?app}" image="${2:?image}" port="${3:?container port}" mem="${4:-}"
+  valid_name "$app"
+  # Module apps keep their docker-options (monitor has docker.sock): a new image there gets root.
+  if is_installed "$app" || [[ -n "$(dokku docker-options:report "$app" --docker-options-deploy 2>/dev/null)" ]]; then
+    die "'$app' is a module app or has custom docker-options — pick another name"
+  fi
   ensure_app "$app"
   deploy_image "$app" "$image" "$port" "$mem"
   cmd_sync quiet
@@ -76,7 +82,9 @@ cmd_run() {
 
 cmd_link() {
   require_root
-  local name="${1:?name}" url="${2:?url}"
+  local name="${1:?name}" url="${2:?url}" re='^https?://[^[:space:]"\\]+$'
+  valid_name "$name"
+  [[ "$url" =~ $re ]] || die "url must be http(s)://... without spaces, quotes or backslashes"
   mkdir -p "$POPIN_STATE/links"
   echo "$url" > "$POPIN_STATE/links/$name"
   ok "linked $name -> $url"
@@ -85,7 +93,8 @@ cmd_link() {
 
 cmd_unlink() {
   require_root
-  rm -f "$POPIN_STATE/links/${1:?name}"
+  valid_name "${1:?name}"
+  rm -f "$POPIN_STATE/links/$1"
   load_config; cmd_sync quiet
 }
 
@@ -113,7 +122,7 @@ cmd_sync() {
       local f
       for f in "$POPIN_STATE"/links/*; do
         echo "    - $(basename "$f"):"
-        echo "        href: $(cat "$f")"
+        echo "        href: \"$(cat "$f")\""
       done
     fi
   } > "$out"

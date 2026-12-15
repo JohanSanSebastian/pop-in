@@ -22,8 +22,9 @@ for d in "$work"/apps/*/; do
   log "restoring $app"
   app_exists "$app" || dokku apps:create "$app" >/dev/null
   if [[ -s "$d/env" ]]; then
-    # shellcheck disable=SC2046
-    dokku config:set --no-restart "$app" $(grep -v '^#' "$d/env" | xargs -d '\n') >/dev/null || warn "env for $app needs a manual look"
+    # One argument per line: values with spaces or * stay intact.
+    mapfile -t envs < <(grep -v '^#' "$d/env")
+    dokku config:set --no-restart "$app" "${envs[@]}" >/dev/null || warn "env for $app needs a manual look"
   fi
   # shellcheck disable=SC2046  # space-separated lists, splitting intended
   [[ -s "$d/domains" ]] && dokku domains:set "$app" $(cat "$d/domains") >/dev/null
@@ -32,6 +33,10 @@ for d in "$work"/apps/*/; do
   if [[ -s "$d/mounts" ]]; then
     for m in $(cat "$d/mounts"); do
       [[ "$m" == -v ]] && continue
+      # A tampered archive must not mount host paths (e.g. /:/host) into an app.
+      if [[ "$m" != /var/lib/dokku/data/storage/* || "$m" == *..* ]]; then
+        warn "skipping mount outside Dokku storage: $m"; continue
+      fi
       dokku storage:mount "$app" "$m" 2>/dev/null || true
     done
   fi

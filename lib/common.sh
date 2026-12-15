@@ -13,6 +13,9 @@ die()  { echo "${c_red} ✗${c_off} $*" >&2; exit 1; }
 
 require_root() { [[ $EUID -eq 0 ]] || die "run as root (sudo)"; }
 
+# Names end up in file paths run as root (sudoers allows `pop-in add|link *`), so no ../ or slashes.
+valid_name() { [[ "$1" =~ ^[a-z][a-z0-9-]{0,40}$ ]] || die "invalid name '$1' (lowercase letters, digits, dashes)"; }
+
 load_config() {
   [[ -f "$POPIN_CONF" ]] || die "no config at $POPIN_CONF (copy pop-in.conf.example there)"
   # shellcheck source=/dev/null

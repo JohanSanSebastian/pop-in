@@ -7,7 +7,7 @@ module_install() {
   local app=monitor
   ensure_app "$app"
   dokku config:set --no-restart "$app" GLANCES_OPT="-w" >/dev/null
-  # See host processes and container stats (read-only docker socket).
+  # See host processes and container stats. The socket is root-equivalent even with :ro.
   dokku docker-options:add "$app" deploy "--pid=host" 2>/dev/null || true
   dokku docker-options:add "$app" deploy "-v /var/run/docker.sock:/var/run/docker.sock:ro" 2>/dev/null || true
   deploy_image "$app" "nicolargo/glances:latest-full" 61208 256m
