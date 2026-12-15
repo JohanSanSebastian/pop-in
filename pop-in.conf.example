@@ -1,4 +1,4 @@
-# lemonpepper config — copy to /etc/lemonpepper/lemonpepper.conf and edit.
+# pop-in config — copy to /etc/pop-in/pop-in.conf and edit.
 # Plain KEY=value (sourced by bash), so no YAML parser is needed on the box.
 
 # Your domain. Every app becomes <app>.$DOMAIN
@@ -14,7 +14,7 @@ DOKKU_TAG=""
 # Modules installed by `install.sh` (space-separated, from modules/)
 MODULES="homepage monitor"
 
-# Default memory cap for every app lemonpepper deploys (Docker units: 256m, 1g ...)
+# Default memory cap for every app pop-in deploys (Docker units: 256m, 1g ...)
 DEFAULT_MEMORY_LIMIT="512m"
 
 # Low-spec tuning
@@ -29,6 +29,6 @@ DOCKER_LOG_MAX_FILES="3"
 BOOT_PROXY_DELAY=180
 
 # Backups
-BACKUP_DIR="/var/backups/lemonpepper"
+BACKUP_DIR="/var/backups/pop-in"
 BACKUP_KEEP=7             # how many nightly backups to keep
 BACKUP_HOUR=3             # 03:00 local time

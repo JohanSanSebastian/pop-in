@@ -9,7 +9,7 @@
 #   $DOMAIN, $DEFAULT_MEMORY_LIMIT, log/ok/warn/die
 #
 # Anything under storage_dir is included in nightly backups automatically.
-MODULE_DESC="One-line description shown in \`lemonpepper list\`"
+MODULE_DESC="One-line description shown in \`pop-in list\`"
 
 module_install() {
   local app=myapp

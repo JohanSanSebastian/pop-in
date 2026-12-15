@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# lemonpepper installer: old laptop -> home cloud behind a Cloudflare Tunnel.
+# pop-in installer: old laptop -> home cloud behind a Cloudflare Tunnel.
 #
-#   git clone https://github.com/<you>/lemonpepper && cd lemonpepper
-#   sudo mkdir -p /etc/lemonpepper && sudo cp lemonpepper.conf.example /etc/lemonpepper/lemonpepper.conf
-#   sudo nano /etc/lemonpepper/lemonpepper.conf
+#   git clone https://github.com/<you>/pop-in && cd pop-in
+#   sudo mkdir -p /etc/pop-in && sudo cp pop-in.conf.example /etc/pop-in/pop-in.conf
+#   sudo nano /etc/pop-in/pop-in.conf
 #   sudo ./install.sh
 #
 # Safe to re-run: every step checks before changing anything.
@@ -16,16 +16,16 @@ source "$SRC/lib/common.sh"
 require_root
 load_config
 
-log "1/7 copying lemonpepper to $LP_ROOT"
-if [[ "$SRC" != "$LP_ROOT" ]]; then
-  mkdir -p "$LP_ROOT"
-  cp -a "$SRC/." "$LP_ROOT/"
+log "1/7 copying pop-in to $POPIN_ROOT"
+if [[ "$SRC" != "$POPIN_ROOT" ]]; then
+  mkdir -p "$POPIN_ROOT"
+  cp -a "$SRC/." "$POPIN_ROOT/"
 fi
-ln -sf "$LP_ROOT/cli/lemonpepper" /usr/local/bin/lemonpepper
-ok "lemonpepper CLI on PATH"
+ln -sf "$POPIN_ROOT/cli/pop-in" /usr/local/bin/pop-in
+ok "pop-in CLI on PATH"
 
 log "2/7 low-spec tuning"
-bash "$LP_ROOT/tuning/lowspec.sh"
+bash "$POPIN_ROOT/tuning/lowspec.sh"
 
 log "3/7 Dokku"
 if command -v dokku &>/dev/null; then
@@ -47,19 +47,19 @@ ok "global domain: $DOMAIN"
 # The tunnel terminates TLS at Cloudflare, so Dokku only serves plain HTTP on :80.
 
 log "4/7 Cloudflare Tunnel"
-bash "$LP_ROOT/tunnel/setup.sh"
+bash "$POPIN_ROOT/tunnel/setup.sh"
 
 log "5/7 backups"
-bash "$LP_ROOT/backups/install-cron.sh"
+bash "$POPIN_ROOT/backups/install-cron.sh"
 
 log "6/7 power-loss recovery"
-bash "$LP_ROOT/resilience/boot.sh"
+bash "$POPIN_ROOT/resilience/boot.sh"
 
 log "7/7 modules: ${MODULES:-none}"
 for m in ${MODULES:-}; do
-  lemonpepper add "$m"
+  pop-in add "$m"
 done
 
 echo
 ok "done. Open https://homepage.$DOMAIN"
-echo "   Next: lemonpepper doctor   |   lemonpepper add <module>   |   lemonpepper status"
+echo "   Next: pop-in doctor   |   pop-in add <module>   |   pop-in status"

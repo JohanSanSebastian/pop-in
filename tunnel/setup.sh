@@ -7,7 +7,7 @@
 # plus a proxied wildcard DNS record. After that, every Dokku app is
 # reachable at <app>.your-domain with no per-app Cloudflare changes.
 set -euo pipefail
-source "${LP_ROOT:-/opt/lemonpepper}/lib/common.sh"
+source "${POPIN_ROOT:-/opt/pop-in}/lib/common.sh"
 require_root
 load_config
 
@@ -35,13 +35,13 @@ elif [[ ! -s "$TOKEN_FILE" ]]; then
   if systemctl is-active --quiet cloudflared; then
     warn "cloudflared is running but $TOKEN_FILE is missing — it will NOT come back after a reboot"
   fi
-  warn "set CF_TUNNEL_TOKEN in $LP_CONF (see docs/cloudflare.md) and re-run"
+  warn "set CF_TUNNEL_TOKEN in $POPIN_CONF (see docs/cloudflare.md) and re-run"
   exit 0
 fi
 
 cat > /etc/systemd/system/cloudflared.service <<UNIT
 [Unit]
-Description=Cloudflare Tunnel client (lemonpepper)
+Description=Cloudflare Tunnel client (pop-in)
 After=network-online.target
 Wants=network-online.target
 
@@ -64,7 +64,7 @@ systemctl is-active --quiet cloudflared \
   || { warn "cloudflared failed to start: journalctl -u cloudflared -n 30"; exit 1; }
 
 # Sanity check: does the wildcard reach Dokku?
-probe="lp-probe-$RANDOM.$DOMAIN"
+probe="popin-probe-$RANDOM.$DOMAIN"
 code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "https://$probe" || true)"
 case "$code" in
   404|502|503) ok "wildcard *.$DOMAIN reaches the box (HTTP $code for an unknown app is expected)";;

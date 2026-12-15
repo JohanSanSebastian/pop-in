@@ -1,6 +1,6 @@
 # Cloudflare setup (one time, ~5 minutes)
 
-lemonpepper uses one wildcard route, so you never touch Cloudflare again when you add apps.
+pop-in uses one wildcard route, so you never touch Cloudflare again when you add apps.
 
 1. **Add your domain to Cloudflare** (nameservers pointed at Cloudflare).
 2. **Create a tunnel:** Zero Trust → Networks → Tunnels → Create → *Cloudflared*.

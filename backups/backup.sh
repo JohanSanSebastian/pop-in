@@ -2,10 +2,10 @@
 # Snapshot everything needed to rebuild the box:
 #   - Dokku persistent storage (/var/lib/dokku/data/storage)
 #   - each app's env config, domains, ports, image
-#   - lemonpepper state (installed modules, links) and config
+#   - pop-in state (installed modules, links) and config
 # Keeps the newest $BACKUP_KEEP archives.
 set -euo pipefail
-source "${LP_ROOT:-/opt/lemonpepper}/lib/common.sh"
+source "${POPIN_ROOT:-/opt/pop-in}/lib/common.sh"
 require_root
 load_config
 
@@ -24,9 +24,9 @@ for app in $(dokku apps:list 2>/dev/null | tail -n +2); do
 done
 chmod -R go-rwx "$work"   # env files hold secrets
 
-archive="$BACKUP_DIR/lemonpepper-$stamp.tar.gz"
+archive="$BACKUP_DIR/pop-in-$stamp.tar.gz"
 paths=()
-for p in /var/lib/dokku/data/storage "$LP_STATE" "$LP_CONF"; do
+for p in /var/lib/dokku/data/storage "$POPIN_STATE" "$POPIN_CONF"; do
   [[ -e "$p" ]] && paths+=("${p#/}")
 done
 tar -czf "$archive" -C "$work" apps -C / "${paths[@]}"
@@ -34,4 +34,4 @@ chmod 600 "$archive"
 ok "backup: $archive ($(du -h "$archive" | cut -f1))"
 
 # Rotate
-ls -1t "$BACKUP_DIR"/lemonpepper-*.tar.gz | tail -n +$((BACKUP_KEEP + 1)) | xargs -r rm -f
+ls -1t "$BACKUP_DIR"/pop-in-*.tar.gz | tail -n +$((BACKUP_KEEP + 1)) | xargs -r rm -f

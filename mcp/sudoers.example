@@ -1,12 +1,12 @@
-# /etc/sudoers.d/lemonpepper-mcp  (install with: sudo visudo -f /etc/sudoers.d/lemonpepper-mcp)
-# Lets the MCP server run only these lemonpepper subcommands without a password.
+# /etc/sudoers.d/pop-in-mcp  (install with: sudo visudo -f /etc/sudoers.d/pop-in-mcp)
+# Lets the MCP server run only these pop-in subcommands without a password.
 # Replace "johan" with the user you SSH in as.
-johan ALL=(root) NOPASSWD: /usr/local/bin/lemonpepper status *, \
-                            /usr/local/bin/lemonpepper doctor, \
-                            /usr/local/bin/lemonpepper list, \
-                            /usr/local/bin/lemonpepper add *, \
-                            /usr/local/bin/lemonpepper run *, \
-                            /usr/local/bin/lemonpepper logs *, \
-                            /usr/local/bin/lemonpepper link *, \
-                            /usr/local/bin/lemonpepper backup, \
-                            /usr/local/bin/lemonpepper fix-proxy
+johan ALL=(root) NOPASSWD: /usr/local/bin/pop-in status *, \
+                            /usr/local/bin/pop-in doctor, \
+                            /usr/local/bin/pop-in list, \
+                            /usr/local/bin/pop-in add *, \
+                            /usr/local/bin/pop-in run *, \
+                            /usr/local/bin/pop-in logs *, \
+                            /usr/local/bin/pop-in link *, \
+                            /usr/local/bin/pop-in backup, \
+                            /usr/local/bin/pop-in fix-proxy

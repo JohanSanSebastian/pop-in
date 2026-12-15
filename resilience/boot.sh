@@ -4,7 +4,7 @@
 # What goes wrong after an unclean shutdown, and what this script does about it:
 #   1. Dokku's nginx keeps the OLD container IPs. Docker hands out new ones on
 #      boot, so every app returns 502 until `dokku proxy:build-config --all`.
-#      -> installs lemonpepper-proxy-fix.service, which rebuilds the config once
+#      -> installs pop-in-proxy-fix.service, which rebuilds the config once
 #         Dokku has finished restarting the apps.
 #   2. An unclean shutdown can trigger a filesystem check that waits at a prompt.
 #      With no monitor attached, the box just sits there.
@@ -14,16 +14,16 @@
 #      -> warns about them (doesn't change them).
 # Safe to re-run.
 set -euo pipefail
-source "${LP_ROOT:-/opt/lemonpepper}/lib/common.sh"
+source "${POPIN_ROOT:-/opt/pop-in}/lib/common.sh"
 require_root
 load_config
 
 delay="${BOOT_PROXY_DELAY:-180}"
 
 # --- 1. rebuild Dokku's nginx config after boot -----------------------------
-cat > /etc/systemd/system/lemonpepper-proxy-fix.service <<UNIT
+cat > /etc/systemd/system/pop-in-proxy-fix.service <<UNIT
 [Unit]
-Description=lemonpepper: rebuild Dokku nginx config after boot (stale container IPs)
+Description=pop-in: rebuild Dokku nginx config after boot (stale container IPs)
 After=docker.service nginx.service network-online.target dokku-redeploy.service
 Wants=docker.service network-online.target
 
@@ -42,11 +42,11 @@ UNIT
 if [[ -f /etc/systemd/system/dokku-proxy-fix.service ]]; then
   systemctl disable --quiet dokku-proxy-fix 2>/dev/null || true
   mv /etc/systemd/system/dokku-proxy-fix.service /etc/systemd/system/dokku-proxy-fix.service.disabled
-  warn "replaced old dokku-proxy-fix.service with lemonpepper-proxy-fix.service"
+  warn "replaced old dokku-proxy-fix.service with pop-in-proxy-fix.service"
 fi
 systemctl daemon-reload
-systemctl enable --quiet lemonpepper-proxy-fix
-ok "nginx config is rebuilt ${delay}s after boot (lemonpepper-proxy-fix.service)"
+systemctl enable --quiet pop-in-proxy-fix
+ok "nginx config is rebuilt ${delay}s after boot (pop-in-proxy-fix.service)"
 systemctl is-enabled --quiet dokku-redeploy 2>/dev/null \
   && ok "dokku-redeploy enabled (restarts apps on boot)" \
   || warn "dokku-redeploy not enabled — apps may not restart on boot: systemctl enable dokku-redeploy"
@@ -94,4 +94,4 @@ echo
 log "Do these by hand once:"
 echo "   - BIOS: set 'AC Power Recovery' (or 'Restore on AC power loss') to On"
 echo "   - Router: reserve a fixed IP for this box so SSH by name keeps working"
-echo "   - Test: sudo reboot, then wait ~${delay}s+boot time; lemonpepper doctor should be all green"
+echo "   - Test: sudo reboot, then wait ~${delay}s+boot time; pop-in doctor should be all green"

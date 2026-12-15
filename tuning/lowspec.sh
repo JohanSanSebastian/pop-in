@@ -2,7 +2,7 @@
 # Presets for old hardware: little RAM, spinning HDD.
 # Only adds things that are missing; never overwrites your existing config.
 set -euo pipefail
-source "${LP_ROOT:-/opt/lemonpepper}/lib/common.sh"
+source "${POPIN_ROOT:-/opt/pop-in}/lib/common.sh"
 require_root
 load_config
 
@@ -17,13 +17,13 @@ else
 fi
 
 # Prefer RAM, swap only under pressure (HDD swap is slow).
-echo 'vm.swappiness=10' > /etc/sysctl.d/90-lemonpepper.conf
-sysctl -q -p /etc/sysctl.d/90-lemonpepper.conf
+echo 'vm.swappiness=10' > /etc/sysctl.d/90-pop-in.conf
+sysctl -q -p /etc/sysctl.d/90-pop-in.conf
 ok "vm.swappiness=10"
 
 # Cap the systemd journal so logs can't fill the disk.
 mkdir -p /etc/systemd/journald.conf.d
-cat > /etc/systemd/journald.conf.d/lemonpepper.conf <<EOF
+cat > /etc/systemd/journald.conf.d/pop-in.conf <<EOF
 [Journal]
 SystemMaxUse=${JOURNALD_MAX:-200M}
 EOF
@@ -49,6 +49,6 @@ fi
 if [[ -f /etc/systemd/logind.conf ]]; then
   mkdir -p /etc/systemd/logind.conf.d
   printf '[Login]\nHandleLidSwitch=ignore\nHandleLidSwitchExternalPower=ignore\n' \
-    > /etc/systemd/logind.conf.d/lemonpepper.conf
+    > /etc/systemd/logind.conf.d/pop-in.conf
   ok "lid close won't suspend (applies after reboot)"
 fi

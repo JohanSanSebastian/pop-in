@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Shared helpers for lemonpepper scripts. Source, don't execute.
+# Shared helpers for pop-in scripts. Source, don't execute.
 
-LP_ROOT="${LP_ROOT:-/opt/lemonpepper}"
-LP_CONF="${LP_CONF:-/etc/lemonpepper/lemonpepper.conf}"
-LP_STATE="${LP_STATE:-/var/lib/lemonpepper}"   # installed-modules registry lives here
+POPIN_ROOT="${POPIN_ROOT:-/opt/pop-in}"
+POPIN_CONF="${POPIN_CONF:-/etc/pop-in/pop-in.conf}"
+POPIN_STATE="${POPIN_STATE:-/var/lib/pop-in}"   # installed-modules registry lives here
 
 c_blue=$'\e[34m'; c_green=$'\e[32m'; c_yellow=$'\e[33m'; c_red=$'\e[31m'; c_off=$'\e[0m'
 log()  { echo "${c_blue}==>${c_off} $*"; }
@@ -14,12 +14,12 @@ die()  { echo "${c_red} ✗${c_off} $*" >&2; exit 1; }
 require_root() { [[ $EUID -eq 0 ]] || die "run as root (sudo)"; }
 
 load_config() {
-  [[ -f "$LP_CONF" ]] || die "no config at $LP_CONF (copy lemonpepper.conf.example there)"
+  [[ -f "$POPIN_CONF" ]] || die "no config at $POPIN_CONF (copy pop-in.conf.example there)"
   # shellcheck source=/dev/null
-  source "$LP_CONF"
-  [[ -n "${DOMAIN:-}" && "$DOMAIN" != "example.com" ]] || die "set DOMAIN in $LP_CONF"
+  source "$POPIN_CONF"
+  [[ -n "${DOMAIN:-}" && "$DOMAIN" != "example.com" ]] || die "set DOMAIN in $POPIN_CONF"
   DEFAULT_MEMORY_LIMIT="${DEFAULT_MEMORY_LIMIT:-512m}"
-  BACKUP_DIR="${BACKUP_DIR:-/var/backups/lemonpepper}"
+  BACKUP_DIR="${BACKUP_DIR:-/var/backups/pop-in}"
   BACKUP_KEEP="${BACKUP_KEEP:-7}"
 }
 
@@ -52,10 +52,10 @@ deploy_image() {
   ok "$app is live at https://$app.$DOMAIN"
 }
 
-mark_installed()   { mkdir -p "$LP_STATE"; touch "$LP_STATE/module.$1"; }
-unmark_installed() { rm -f "$LP_STATE/module.$1"; }
-is_installed()     { [[ -f "$LP_STATE/module.$1" ]]; }
+mark_installed()   { mkdir -p "$POPIN_STATE"; touch "$POPIN_STATE/module.$1"; }
+unmark_installed() { rm -f "$POPIN_STATE/module.$1"; }
+is_installed()     { [[ -f "$POPIN_STATE/module.$1" ]]; }
 installed_modules() {
   local f
-  for f in "$LP_STATE"/module.*; do [[ -e "$f" ]] && echo "${f##*/module.}"; done
+  for f in "$POPIN_STATE"/module.*; do [[ -e "$f" ]] && echo "${f##*/module.}"; done
 }

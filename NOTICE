@@ -1,4 +1,4 @@
-lemonpepper installs and orchestrates third-party software. It does not bundle
+pop-in installs and orchestrates third-party software. It does not bundle
 or modify their source code.
 
 - Dokku — https://github.com/dokku/dokku — MIT License
