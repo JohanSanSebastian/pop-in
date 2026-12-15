@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-label="pop-in: turn an old laptop into a home cloud">
+  <defs>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#33302a"/>
+    </pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e8c547" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#e8c547" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1280" height="420" rx="18" fill="#1f1d18"/>
+  <rect width="1280" height="420" rx="18" fill="url(#dots)"/>
+  <circle cx="1010" cy="250" r="230" fill="url(#glow)"/>
+
+  <!-- wordmark -->
+  <text x="80" y="200" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="128" font-weight="800" letter-spacing="-4" fill="#f5efe0">pop<tspan fill="#e8c547">-</tspan>in</text>
+  <text x="84" y="262" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="600" fill="#e8c547">Turn an old laptop into a home cloud.</text>
+  <text x="84" y="314" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="21" fill="#9a9384">dokku · cloudflare tunnel · backups · mcp · no open ports</text>
+
+  <!-- cloud -->
+  <g fill="#f38020">
+    <circle cx="975" cy="122" r="34"/>
+    <circle cx="1014" cy="100" r="48"/>
+    <circle cx="1056" cy="124" r="32"/>
+    <rect x="975" y="110" width="81" height="46"/>
+  </g>
+  <text x="1014" y="36" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" fill="#9a9384">https://*.your-domain</text>
+
+  <!-- tunnel -->
+  <line x1="1014" y1="226" x2="1014" y2="164" stroke="#e8c547" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12">
+    <animate attributeName="stroke-dashoffset" from="0" to="28" dur="1.2s" repeatCount="indefinite"/>
+  </line>
+  <text x="1032" y="202" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#9a9384">outbound tunnel</text>
+
+  <!-- laptop -->
+  <rect x="904" y="232" width="220" height="140" rx="10" fill="#2a2721" stroke="#e8c547" stroke-width="4"/>
+  <g fill="#e8c547">
+    <rect x="926" y="254" width="52" height="40" rx="5"/>
+    <rect x="988" y="254" width="52" height="40" rx="5" fill-opacity="0.55"/>
+    <rect x="1050" y="254" width="52" height="40" rx="5" fill-opacity="0.3"/>
+    <rect x="926" y="306" width="52" height="40" rx="5" fill-opacity="0.3"/>
+    <rect x="988" y="306" width="52" height="40" rx="5"/>
+    <rect x="1050" y="306" width="52" height="40" rx="5" fill-opacity="0.55"/>
+  </g>
+  <path d="M872 378 H1156 L1140 394 H888 Z" fill="#e8c547"/>
+</svg>

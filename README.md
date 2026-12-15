@@ -1,11 +1,29 @@
-# pop-in
+<div align="center">
+
+<img src=".github/assets/banner.svg" alt="pop-in: turn an old laptop into a home cloud" width="100%">
+
+<h1>pop-in</h1>
+
+<p><b>Turn an old laptop into a home cloud, with no port forwarding.</b></p>
 
 [![Dokku](https://img.shields.io/badge/built_on-Dokku-e8c547?style=for-the-badge&labelColor=1f1d18)](https://dokku.com)
 [![Cloudflare Tunnel](https://img.shields.io/badge/Cloudflare_Tunnel-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](docs/cloudflare.md)
-[![Self-hosted](https://img.shields.io/badge/self--hosted-1f1d18?style=for-the-badge)](#installation)
+[![MCP](https://img.shields.io/badge/MCP-ready-1f1d18?style=for-the-badge&logo=anthropic&logoColor=e8c547)](#works-with-your-agent)
 [![License](https://img.shields.io/badge/license-MIT-e8c547?style=for-the-badge&labelColor=1f1d18)](LICENSE)
 
-Turn an old laptop into a home cloud, with no port forwarding.
+[Install](#installation) · [Usage](#usage) · [Modules](#modules) · [Agent](#works-with-your-agent) · [Limitations](#limitations) · [Power cuts](docs/power-loss.md)
+
+</div>
+
+<br>
+
+<table>
+  <tr>
+    <td width="33%" valign="top"><b>No open ports</b><br>A Cloudflare Tunnel wildcard gives every app <code>https://&lt;app&gt;.your-domain</code>, even behind CGNAT.</td>
+    <td width="33%" valign="top"><b>Survives power cuts</b><br>Comes back on its own: tunnel, nginx and apps, with no one at the box.</td>
+    <td width="33%" valign="top"><b>Run it from Claude</b><br>An MCP server over SSH for status, deploys, logs and backups.</td>
+  </tr>
+</table>
 
 pop-in is an opinionated layer on top of [Dokku](https://dokku.com). Dokku runs your apps. pop-in
 handles everything around them: a Cloudflare Tunnel wildcard so every app gets `https://<app>.your-domain`
@@ -130,6 +148,11 @@ with `module_install` and `module_remove`.
 
 ## What pop-in changes on your system
 
+<details>
+<summary>Everything the installer touches (click to expand)</summary>
+
+<br>
+
 - Installs Dokku and cloudflared (from their official sources)
 - Adds a swapfile if you have none, sets `vm.swappiness=10`, caps journald at 200 MB
 - Sets Docker log rotation **only if** `/etc/docker/daemon.json` doesn't exist
@@ -138,6 +161,9 @@ with `module_install` and `module_remove`.
 - Power-loss recovery: a boot service that rebuilds Dokku's nginx config once apps have restarted, and
   `fsck.repair=yes` so a disk check never waits at a prompt. See [docs/power-loss.md](docs/power-loss.md)
 - Nightly cron backup to `/var/backups/pop-in` (keeps 7)
+- nginx listens on loopback only, so the LAN can't bypass Cloudflare Access
+
+</details>
 
 ## Limitations
 
@@ -160,3 +186,7 @@ Start with `sudo pop-in doctor`, then [After a power cut](docs/power-loss.md) an
 ## License
 
 MIT. Built on [Dokku](https://github.com/dokku/dokku) (MIT). See [NOTICE](NOTICE).
+
+---
+
+<div align="center"><sub>Made for old laptops that deserve a second life.</sub></div>
