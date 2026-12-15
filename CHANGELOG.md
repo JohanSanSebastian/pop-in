@@ -15,6 +15,8 @@ All notable changes to this project. The format follows [Keep a Changelog](https
 - Minecraft binds to loopback when a playit.gg agent is used.
 - `restore` keeps env values intact and skips mounts outside Dokku storage.
 - Backups are written with umask 077.
+- `pop-in logs` validates the app name; the MCP server's input checks reject trailing newlines,
+  non-ASCII digits and images starting with `-`.
 
 ### Changed
 - `monitor` is no longer in the default `MODULES`.
@@ -23,6 +25,8 @@ All notable changes to this project. The format follows [Keep a Changelog](https
 ### Added
 - Setup guide, contributing guide, security policy, issue/PR templates and CI (shellcheck).
 - README banner and new layout.
+- Web UI (`ui/server.py`): standard-library Python, on a private Unix socket, opened through an SSH
+  forward. Same actions as the MCP server.
 
 ## [0.1.0]
 

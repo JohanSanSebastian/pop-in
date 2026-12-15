@@ -1,5 +1,5 @@
 # /etc/sudoers.d/pop-in-mcp  (install with: sudo visudo -f /etc/sudoers.d/pop-in-mcp)
-# Lets the MCP server run only these pop-in subcommands without a password.
+# Lets the MCP server and the web UI (ui/server.py) run only these pop-in subcommands without a password.
 # Replace "YOUR_USER" with the user you SSH in as.
 YOUR_USER ALL=(root) NOPASSWD: /usr/local/bin/pop-in status *, \
                             /usr/local/bin/pop-in doctor, \

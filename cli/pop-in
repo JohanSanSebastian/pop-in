@@ -178,7 +178,7 @@ cmd_fix_proxy() {
   ok "nginx config rebuilt for all apps"
 }
 
-cmd_logs() { dokku logs "${1:?app}" -n "${2:-100}"; }
+cmd_logs() { valid_name "${1:?app}"; dokku logs "$1" -n "${2:-100}"; }
 
 cmd_doctor() {
   load_config

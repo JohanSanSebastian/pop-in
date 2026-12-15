@@ -22,7 +22,7 @@ import subprocess
 from mcp.server.fastmcp import FastMCP
 
 mcp = FastMCP("pop-in")
-NAME = re.compile(r"^[a-z][a-z0-9-]{0,40}$")
+NAME = re.compile(r"^[a-z][a-z0-9-]{0,40}\Z")
 ANSI = re.compile(r"\x1b\[[0-9;]*m")
 
 
@@ -76,9 +76,9 @@ def run_app(app: str, image: str, port: int, memory: str = "") -> str:
     port: the port the container listens on. memory: optional cap like '256m'.
     """
     check_name(app, "app name")
-    if not re.match(r"^[\w.\-/:@]+$", image):
+    if not re.match(r"^[a-z0-9][\w.\-/:@]*\Z", image, re.ASCII):
         raise ValueError(f"invalid image: {image!r}")
-    if memory and not re.match(r"^\d+[kmg]?$", memory):
+    if memory and not re.match(r"^[0-9]+[kmg]?\Z", memory):
         raise ValueError(f"invalid memory: {memory!r}")
     args = ["run", app, image, str(int(port))] + ([memory] if memory else [])
     return popin(*args)
@@ -95,7 +95,7 @@ def logs(app: str, lines: int = 100) -> str:
 def link(name: str, url: str) -> str:
     """Add a dashboard tile for something that isn't a Dokku app."""
     check_name(name, "name")
-    if not re.match(r"^https?://[^\s]+$", url):
+    if not re.match(r"^https?://\S+\Z", url):
         raise ValueError("url must start with http:// or https://")
     return popin("link", name, url)
 

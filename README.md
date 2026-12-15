@@ -11,7 +11,7 @@
 [![MCP](https://img.shields.io/badge/MCP-ready-1f1d18?style=for-the-badge&logo=anthropic&logoColor=e8c547)](#works-with-your-agent)
 [![License](https://img.shields.io/badge/license-MIT-e8c547?style=for-the-badge&labelColor=1f1d18)](LICENSE)
 
-[Setup guide](docs/setup.md) · [Install](#installation) · [Usage](#usage) · [Modules](#modules) · [Agent](#works-with-your-agent) · [Limitations](#limitations) · [Power cuts](docs/power-loss.md)
+[Setup guide](docs/setup.md) · [Install](#installation) · [Usage](#usage) · [Modules](#modules) · [Agent](#works-with-your-agent) · [Web UI](#web-ui) · [Limitations](#limitations) · [Power cuts](docs/power-loss.md)
 
 </div>
 
@@ -124,6 +124,20 @@ On the server, run `sudo pip install --break-system-packages -r mcp/requirements
 ```
 
 Tools: `status`, `doctor`, `list_modules`, `add_module`, `run_app`, `logs`, `link`, `backup`, `fix_proxy`.
+
+## Web UI
+
+A small web page with the same actions as the MCP server: app status and logs, deploys, modules,
+dashboard links, doctor, backups and fix-proxy. It listens on a private Unix socket (`~/.pop-in/ui.sock`),
+is never published through the tunnel, and you reach it through SSH. One command on your computer
+starts it and forwards it (replace `/home/you` with your home directory on the server):
+
+```bash
+ssh -t -L 8090:/home/you/.pop-in/ui.sock you@your-server python3 /opt/pop-in/ui/server.py
+```
+
+Then open http://localhost:8090. Ctrl-C stops it. It needs the sudoers file from the
+[agent section](#works-with-your-agent), but not the pip install.
 
 ## Modules
 

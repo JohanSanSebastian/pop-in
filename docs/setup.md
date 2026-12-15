@@ -6,7 +6,7 @@ Every step after the OS install can be re-run safely.
 **Contents:** [What you need](#what-you-need) · [1. Prepare the machine](#1-prepare-the-machine) ·
 [2. Cloudflare](#2-cloudflare) · [3. Configure](#3-configure) · [4. Install](#4-install) ·
 [5. Check it](#5-check-it) · [6. Lock it down](#6-lock-it-down) · [7. Deploy your first app](#7-deploy-your-first-app) ·
-[8. Connect Claude (optional)](#8-connect-claude-optional) · [Upgrading](#upgrading) · [Uninstalling](#uninstalling)
+[8. Connect Claude (optional)](#8-connect-claude-optional) · [9. Web UI (optional)](#9-web-ui-optional) · [Upgrading](#upgrading) · [Uninstalling](#uninstalling)
 
 ## What you need
 
@@ -158,6 +158,33 @@ add this to your MCP client config:
 ```
 
 Ask Claude "what's running on my box?" to check it works.
+
+## 9. Web UI (optional)
+
+A small management page: app status and logs, deploys, modules, dashboard links, doctor, backups and
+fix-proxy. Remove and restore stay on the CLI, on purpose. It uses only the Python standard library,
+so there is nothing to install.
+
+It needs the same sudoers file as step 8. If you skipped step 8, run only the sudoers lines on the
+box (the `pip` line is only for Claude):
+
+```bash
+sudo cp /opt/pop-in/mcp/sudoers.example /tmp/pop-in-mcp
+sudo sed -i "s/YOUR_USER/$USER/" /tmp/pop-in-mcp
+sudo visudo -cf /tmp/pop-in-mcp && sudo install -m 440 /tmp/pop-in-mcp /etc/sudoers.d/pop-in-mcp
+```
+
+On your computer, start the UI and forward it in one command. Replace `/home/you` with your home
+directory on the box (`echo $HOME` there):
+
+```bash
+ssh -t -L 8090:/home/you/.pop-in/ui.sock you@box python3 /opt/pop-in/ui/server.py
+```
+
+Open http://localhost:8090. The UI listens on a Unix socket in `~/.pop-in` (readable only by you), not
+on a network port, so other users and containers on the box can't reach it, and it is never published
+through the tunnel; SSH is the login. Press Ctrl-C to stop it. To use another local port, change the
+first `8090`.
 
 ## Upgrading
 
