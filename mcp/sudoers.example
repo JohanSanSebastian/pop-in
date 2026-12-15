@@ -1,0 +1,12 @@
+# /etc/sudoers.d/lemonpepper-mcp  (install with: sudo visudo -f /etc/sudoers.d/lemonpepper-mcp)
+# Lets the MCP server run only these lemonpepper subcommands without a password.
+# Replace "johan" with the user you SSH in as.
+johan ALL=(root) NOPASSWD: /usr/local/bin/lemonpepper status *, \
+                            /usr/local/bin/lemonpepper doctor, \
+                            /usr/local/bin/lemonpepper list, \
+                            /usr/local/bin/lemonpepper add *, \
+                            /usr/local/bin/lemonpepper run *, \
+                            /usr/local/bin/lemonpepper logs *, \
+                            /usr/local/bin/lemonpepper link *, \
+                            /usr/local/bin/lemonpepper backup, \
+                            /usr/local/bin/lemonpepper fix-proxy
