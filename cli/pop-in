@@ -137,6 +137,11 @@ cmd_status() {
     fi
   done
   [[ "$json" == --json ]] && printf ']\n'
+  # Module containers that live outside Dokku (e.g. minecraft).
+  if [[ "$json" != --json ]]; then
+    docker ps -a --filter label=pop-in.module --format '{{.Names}}\t{{.Status}}' 2>/dev/null \
+      | while IFS=$'\t' read -r name st; do printf "%-16s %s\n" "$name" "$st"; done
+  fi
   return 0
 }
 

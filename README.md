@@ -66,6 +66,20 @@ puts the app on the dashboard.
 |------------|------------------------|-----------------------------------------|
 | `homepage` | `homepage.your-domain` | [Homepage](https://gethomepage.dev) dashboard, tiles generated from your apps |
 | `monitor`  | `monitor.your-domain`  | Live CPU/RAM/disk/container usage (Glances) |
+| `n8n`      | `n8n.your-domain`      | [n8n](https://n8n.io) workflow automation; encryption key kept across re-installs |
+| `minecraft`| `<box-ip>:25565`, or a playit.gg address | Paper server (any type/version), optional [playit.gg](https://playit.gg) tunnel, world in nightly backups |
+
+Both are one command, with settings in `/etc/pop-in/pop-in.conf` (all optional):
+
+```bash
+sudo pop-in add n8n          # then open https://n8n.your-domain and create the owner account
+sudo pop-in add minecraft    # 2G Paper server on :25565
+```
+
+Minecraft needs raw TCP, which the Cloudflare Tunnel doesn't carry, so it runs as a plain
+Docker container. For friends outside your Wi-Fi, put a playit.gg agent key in `PLAYIT_SECRET_KEY`
+and re-run `pop-in add minecraft`; pop-in starts the agent for you.
+Change version, RAM or online mode in the config, then re-run the same command: the world is kept.
 
 Write your own module by copying [`modules/_template`](modules/_template/module.sh). It's one bash
 file with `module_install` and `module_remove`.

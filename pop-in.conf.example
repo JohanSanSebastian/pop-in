@@ -12,7 +12,7 @@ CF_TUNNEL_TOKEN=""
 DOKKU_TAG=""
 
 # Modules installed by `install.sh` (space-separated, from modules/)
-MODULES="homepage monitor"
+MODULES="homepage monitor"   # also available: n8n minecraft
 
 # Default memory cap for every app pop-in deploys (Docker units: 256m, 1g ...)
 DEFAULT_MEMORY_LIMIT="512m"
@@ -27,6 +27,24 @@ DOCKER_LOG_MAX_FILES="3"
 # nginx config. Must be longer than it takes Dokku to restart all apps
 # (60s was too short on an HDD; 180s works).
 BOOT_PROXY_DELAY=180
+
+# n8n module (`pop-in add n8n`) — all optional
+N8N_VERSION="latest"
+N8N_MEMORY="1g"
+N8N_KEEP_EXECUTIONS_HOURS=168      # prune execution history after a week
+# N8N_TIMEZONE="Asia/Dubai"        # default: the box's timezone
+
+# Minecraft module (`pop-in add minecraft`) — all optional
+MC_TYPE="PAPER"                    # PAPER, VANILLA, FABRIC, FORGE, PURPUR ...
+MC_VERSION="LATEST"                # or e.g. 1.21.4
+MC_MEMORY="2G"                     # Java heap; the container gets +512M
+MC_ONLINE_MODE="TRUE"              # FALSE lets cracked clients join (use a whitelist)
+MC_MOTD="A pop-in server"
+MC_MAX_PLAYERS=10
+MC_PORT=25565
+# For players outside your Wi-Fi, without port forwarding:
+# playit.gg → Agents → Add agent → Docker → copy the secret key here.
+PLAYIT_SECRET_KEY=""
 
 # Backups
 BACKUP_DIR="/var/backups/pop-in"

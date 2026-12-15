@@ -15,6 +15,7 @@ source "$SRC/lib/common.sh"
 
 require_root
 load_config
+chmod 600 "$POPIN_CONF"   # holds the tunnel token and other secrets
 
 log "1/7 copying pop-in to $POPIN_ROOT"
 if [[ "$SRC" != "$POPIN_ROOT" ]]; then
