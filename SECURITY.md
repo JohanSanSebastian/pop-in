@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 Please **don't open a public issue**. Report it privately through
-[GitHub security advisories](https://github.com/JohanSanSebastian/lemonpepper/security/advisories/new).
+[GitHub security advisories](https://github.com/pop-in-server/pop-in/security/advisories/new).
 
 Include what an attacker needs (network position, which user, which config) and the steps to
 reproduce. You'll get a reply within a week. Fixes go out on `main` and are listed in the

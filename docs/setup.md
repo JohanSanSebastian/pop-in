@@ -44,7 +44,7 @@ Follow [Cloudflare setup](cloudflare.md). By the end you have:
 On the box:
 
 ```bash
-git clone https://github.com/JohanSanSebastian/lemonpepper.git pop-in && cd pop-in
+git clone https://github.com/pop-in-server/pop-in.git && cd pop-in
 sudo mkdir -p /etc/pop-in
 sudo cp pop-in.conf.example /etc/pop-in/pop-in.conf
 sudo nano /etc/pop-in/pop-in.conf

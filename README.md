@@ -60,7 +60,7 @@ five minutes, and you never touch Cloudflare again when you add apps.
 You need Ubuntu 22.04/24.04 or Debian (Pop!_OS works) and a domain on Cloudflare.
 
 ```bash
-git clone https://github.com/JohanSanSebastian/lemonpepper.git pop-in && cd pop-in
+git clone https://github.com/pop-in-server/pop-in.git && cd pop-in
 sudo mkdir -p /etc/pop-in
 sudo cp pop-in.conf.example /etc/pop-in/pop-in.conf
 sudo nano /etc/pop-in/pop-in.conf      # DOMAIN + CF_TUNNEL_TOKEN
@@ -201,7 +201,7 @@ issues privately, as [SECURITY.md](SECURITY.md) describes.
 
 Start with `sudo pop-in doctor`, then the [setup guide](docs/setup.md), [After a power cut](docs/power-loss.md)
 and [Cloudflare setup](docs/cloudflare.md). For a bug or a question the docs don't answer,
-[open an issue](https://github.com/JohanSanSebastian/lemonpepper/issues).
+[open an issue](https://github.com/pop-in-server/pop-in/issues).
 
 ## License
 

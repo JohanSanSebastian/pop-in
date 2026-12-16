@@ -4,3 +4,7 @@ __pycache__/
 .venv/
 # Real configs hold secrets; only the .example is tracked.
 pop-in.conf
+
+# Website and its design mockups live outside the repo
+site/
+.impeccable/

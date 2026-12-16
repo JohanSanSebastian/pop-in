@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # pop-in installer: old laptop -> home cloud behind a Cloudflare Tunnel.
 #
-#   git clone https://github.com/<you>/pop-in && cd pop-in
+#   git clone https://github.com/pop-in-server/pop-in.git && cd pop-in
 #   sudo mkdir -p /etc/pop-in && sudo cp pop-in.conf.example /etc/pop-in/pop-in.conf
 #   sudo nano /etc/pop-in/pop-in.conf
 #   sudo ./install.sh
